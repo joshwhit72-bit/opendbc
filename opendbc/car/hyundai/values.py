@@ -56,7 +56,7 @@ class CarControllerParams:
       self.STEER_MAX = 404 #original 384
       self.STEER_DRIVER_ALLOWANCE = 50  # CAN driver torque signal scaling
       self.STEER_THRESHOLD = 150  # CAN driver torque signal scaling
-      self.STEER_DELTA_UP = 2  # CAN FD rate limits
+      self.STEER_DELTA_UP = 3  # was 2; faster torque build-up for ramps (see palisade-dev notes)
       self.STEER_DELTA_DOWN = 3  # CAN FD rate limits
 
     # Default for most HKG

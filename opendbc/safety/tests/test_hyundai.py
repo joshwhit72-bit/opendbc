@@ -297,7 +297,8 @@ class TestHyundaiCanCanfdBlendedSafety(TestHyundaiSafety):
   RELAY_MALFUNCTION_ADDRS = {0: (0x340, 0x485, 0x364)}
   FWD_BLACKLISTED_ADDRS = {2: [0x340, 0x485, 0x364]}
 
-  MAX_RATE_UP = 2
+  # Must match HYUNDAI_STEERING_LIMITS_CAN_CANFD_BLENDED in safety/modes/hyundai.h
+  MAX_RATE_UP = 3
   MAX_RATE_DOWN = 3
   MAX_TORQUE_LOOKUP = [0], [404]
 
