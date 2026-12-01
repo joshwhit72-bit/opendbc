@@ -289,7 +289,6 @@ def create_acc_commands_can_canfd_blended(packer, enabled, accel, upper_jerk, id
   return commands
 
 
-
 def create_acc_commands(packer, enabled, accel, upper_jerk, idx, lead_data: LeadData,
                         hud_control, set_speed, stopping, long_override, use_fca, CP,
                         main_cruise_enabled, tuning, ESCC: EnhancedSmartCruiseControl | None = None):

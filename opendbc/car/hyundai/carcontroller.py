@@ -153,7 +153,8 @@ class CarController(CarControllerBase, CcncCarController, EsccCarController, Lea
     self.frame += 1
     return new_actuators, can_sends
 
-  def create_can_msgs(self, apply_steer_req, apply_torque, torque_fault, set_speed_in_units, accel, stopping, hud_control, actuators, CS, CC, can_canfd_blended):
+  def create_can_msgs(self, apply_steer_req, apply_torque, torque_fault, set_speed_in_units, accel, stopping, hud_control, actuators, CS, CC,
+                      can_canfd_blended):
     can_sends = []
 
     # HUD messages
@@ -202,7 +203,6 @@ class CarController(CarControllerBase, CcncCarController, EsccCarController, Lea
                                                       self.lead_data, hud_control, set_speed_in_units, stopping,
                                                       CC.cruiseControl.override, use_fca, self.CP,
                                                       CS.main_cruise_enabled, self.tuning, self.ESCC))
-
 
     # 20 Hz LFA MFA message
     if self.frame % 5 == 0 and self.CP.flags & HyundaiFlags.SEND_LFA.value:
