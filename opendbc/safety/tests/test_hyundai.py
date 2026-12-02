@@ -300,7 +300,7 @@ class TestHyundaiCanCanfdBlendedSafety(TestHyundaiSafety):
   # Must match HYUNDAI_STEERING_LIMITS_CAN_CANFD_BLENDED in safety/modes/hyundai.h
   MAX_RATE_UP = 3
   MAX_RATE_DOWN = 3
-  MAX_TORQUE_LOOKUP = [0], [404]
+  MAX_TORQUE_LOOKUP = [0], [450]
 
   cnt_scc12 = 0
 

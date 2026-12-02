@@ -53,7 +53,7 @@ class CarControllerParams:
       self.STEER_DELTA_DOWN = 3
 
     elif CP.flags & HyundaiFlags.CAN_CANFD_BLENDED:
-      self.STEER_MAX = 404 #original 384
+      self.STEER_MAX = 450  # original 384; Bryan 404; 450 on palisade-dev (404 saturates in 13-18 mph turns)
       self.STEER_DRIVER_ALLOWANCE = 50  # CAN driver torque signal scaling
       self.STEER_THRESHOLD = 150  # CAN driver torque signal scaling
       self.STEER_DELTA_UP = 3  # was 2; faster torque build-up for ramps (see palisade-dev notes)
