@@ -69,6 +69,8 @@ class CarController(CarControllerBase, CcncCarController, EsccCarController, Lea
     self.params = CarControllerParams(CP)
     self.packer = CANPacker(dbc_names[Bus.pt])
     self.angle_limit_counter = 0
+    self.steer_delta_up_base = self.params.STEER_DELTA_UP
+    self.highway_steer_rate = False
 
     self.accel_last = 0
     self.apply_torque_last = 0
@@ -87,6 +89,14 @@ class CarController(CarControllerBase, CcncCarController, EsccCarController, Lea
     hud_control = CC.hudControl
 
     # steering torque
+    # Palisade blended port: slower torque rate-up at highway speed to damp wobble (hysteresis 55-60 mph)
+    if hasattr(self.params, 'STEER_DELTA_UP_HIGHWAY'):
+      if CS.out.vEgo > 26.8:
+        self.highway_steer_rate = True
+      elif CS.out.vEgo < 24.6:
+        self.highway_steer_rate = False
+      self.params.STEER_DELTA_UP = self.params.STEER_DELTA_UP_HIGHWAY if self.highway_steer_rate else self.steer_delta_up_base
+
     new_torque = int(round(actuators.torque * self.params.STEER_MAX))
     apply_torque = apply_driver_steer_torque_limits(new_torque, self.apply_torque_last, CS.out.steeringTorque, self.params)
 

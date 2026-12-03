@@ -57,6 +57,9 @@ class CarControllerParams:
       self.STEER_DRIVER_ALLOWANCE = 50  # CAN driver torque signal scaling
       self.STEER_THRESHOLD = 150  # CAN driver torque signal scaling
       self.STEER_DELTA_UP = 3  # was 2; faster torque build-up for ramps (see palisade-dev notes)
+      # At highway speed the faster rate let 1-3 Hz controller jitter through (wobble on routes 12/14).
+      # The car controller drops rate-up to 2 above ~60 mph and back to 3 below ~55 mph. Safety allows up to 3.
+      self.STEER_DELTA_UP_HIGHWAY = 2
       self.STEER_DELTA_DOWN = 3  # CAN FD rate limits
 
     # Default for most HKG
